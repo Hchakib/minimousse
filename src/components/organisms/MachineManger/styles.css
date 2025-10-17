@@ -1,0 +1,145 @@
+.machine-a-manger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  padding: 80px 20px 60px;
+  background: #ffffff;
+}
+
+.manger__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.manger__text-container {
+  margin-bottom: 40px;
+  animation: fadeInUp 1.2s ease;
+  padding: 0 20px;
+}
+
+.manger__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #04255a;
+  margin-bottom: 10px;
+}
+
+.manger__subtitle {
+  font-size: 1.1rem;
+  color: #04255a;
+  opacity: 0.8;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.manger__image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.animated-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.animated-card:hover {
+  transform: scale(1.05) rotate(3deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.machine__image {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+  .manger__title {
+    font-size: 1.8rem;
+  }
+
+  .manger__subtitle {
+    font-size: 1rem;
+  }
+
+  .machine__image {
+    width: 250px;
+  }
+
+  .manger__image-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .machine-a-manger {
+    padding: 60px 15px 40px;
+  }
+
+  .manger__title {
+    font-size: 1.6rem;
+  }
+
+  .manger__subtitle {
+    font-size: 0.95rem;
+    max-width: 90%;
+  }
+
+  .manger__image-container {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .machine__image {
+    width: 80%;
+    max-width: 320px;
+  }
+
+  .animated-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .manger__title {
+    font-size: 1.4rem;
+  }
+
+  .manger__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .machine__image {
+    width: 90%;
+  }
+
+  .manger__image-container {
+    gap: 20px;
+  }
+}

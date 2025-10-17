@@ -1,0 +1,22 @@
+.reservation__text-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 5.5rem;
+  width: 100%;
+}
+
+.reservation__text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #04255a;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.reservation__link {
+  color: #FF5A3C;
+  text-decoration: underline;
+  cursor: pointer;
+}

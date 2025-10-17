@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+/* ===================== */
+/* PALETTE / TOKENS      */
+/* ===================== */
+
+
+/* reset léger */
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{ margin:0; font-family: Fredoka, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink) }
+
+/* ===================== */
+/* FOND WOW (plein écran)*/
+/* ===================== */
+.rotator{
+  position:relative; min-height:100vh; display:grid; place-items:center; overflow:hidden;
+}
+.bg{
+  position:absolute; inset:-12% -12% -12% -12%; z-index:-3;
+  background: linear-gradient(270deg, var(--p1), var(--p2), var(--p3), var(--p4), var(--p1));
+  background-size: 800% 800%;
+  animation: gradientFlow 16s ease-in-out infinite;
+  filter: saturate(1.06);
+}
+@keyframes gradientFlow{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.bokeh{
+  position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(40vw 40vw at 10% 20%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(36vw 36vw at 85% 30%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(30vw 30vw at 50% 85%, rgba(255,255,255,.35), transparent 60%);
+  filter: blur(10px);
+  animation: floatSoft 10s ease-in-out infinite alternate;
+}
+@keyframes floatSoft{ from{ transform: translateY(-8px)} to{ transform: translateY(8px)} }
+
+/* ===================== */
+/* WRAPPER SANS CADRE    */
+/* ===================== */
+.rotator-inner{
+  width:min(1200px, 94vw);
+  padding: clamp(16px, 3.2vw, 28px);
+  /* PLUS DE CADRE : pas de fond, pas de bordure, pas d’ombre */
+  background: transparent; border:none; box-shadow:none;
+}
+.rotator-head{ text-align:center; margin-bottom: clamp(10px, 3vw, 20px) }
+
+/* Titre “pastille” très douce, sans bord net */
+.rotator-title{
+  margin:0;
+  font-size: clamp(26px, 4.8vw, 56px);
+  line-height:1.05; letter-spacing:.3px;
+  display:inline-block; padding:.25em .9em; border-radius:999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.66));
+  filter: var(--shadow-float);
+}
+.rotator-title span{
+  background: linear-gradient(90deg, var(--cta), var(--cta2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.rotator-sub{
+  margin:10px auto 14px; max-width:60ch; color:var(--muted);
+  font-size: clamp(14px, 1.8vw, 18px);
+}
+
+/* Barre de progression néon minimaliste */
+.progress{
+  position:relative; height:8px; width:min(560px,80vw); margin:8px auto 10px; border-radius:999px;
+  background: rgba(255,255,255,.35);
+  overflow:hidden;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.12));
+}
+.progress .bar{
+  position:absolute; inset:0 auto 0 0; width:100%;
+  background: linear-gradient(90deg, var(--cta), var(--cta2));
+  animation: barFill 6s linear infinite;
+}
+@keyframes barFill{ from{ transform: translateX(-100%) } to{ transform: translateX(0%) } }
+
+/* Puces */
+.dots{ display:flex; justify-content:center; gap:10px; margin-top:8px }
+.dot{
+  width:10px; height:10px; border-radius:50%; background: rgba(255,255,255,.55);
+  transition: transform .15s ease, background .2s ease;
+}
+.dot.is-active{ background: linear-gradient(90deg, var(--cta), var(--cta2)); transform: scale(1.15) }
+
+/* ===================== */
+/* GRID FRAMELESS        */
+/* ===================== */
+.grid{
+  display:grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(16px, 2.6vw, 28px);
+}
+
+/* Chaque tuile est SANS BORDURE / SANS CADRE */
+/* Effet “floating tile” avec drop-shadow seul */
+.grid-item{
+  position:relative; height: clamp(230px, 28vw, 340px);
+  border-radius: var(--radius);
+  perspective:1200px; transform-style:preserve-3d;
+  /* pas de border ni box container */
+  filter: var(--shadow-float);
+  transition: transform .18s ease;
+}
+.grid-item:hover{ transform: translateY(-4px) }
+
+/* Faces (texte / image) sans bordure */
+.card-face{
+  position:absolute; inset:0; border-radius: var(--radius); overflow:hidden;
+  backface-visibility:hidden;
+  opacity:0; transform: translateY(8px) scale(.98);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1);
+}
+.card-face.is-active{ opacity:1; transform: translateY(0) scale(1) }
+
+/* Face TEXTE : glass sans bord net, halo léger */
+.text-face{
+  display:grid; place-items:center;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(255,255,255,.95), rgba(255,255,255,.72)),
+    linear-gradient(120deg, rgba(255,255,255,.88), rgba(255,255,255,.66));
+  backdrop-filter: blur(8px) saturate(1.1);
+}
+.card-title{
+  margin:0 0 10px; text-align:center;
+  font-size: clamp(18px, 2.2vw, 24px); font-weight:800; color:#0b1220;
+}
+.card-desc{
+  margin:0; text-align:center; max-width:50ch; color:#2a3142;
+  font-size: clamp(13px, 1.6vw, 16px); padding: 0 18px 6px;
+}
+
+/* Face IMAGE : plein cadre, sans contour, Ken-Burns doux + sheen */
+.image-face{ background:#000 }
+.image-face img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  border-radius: var(--radius);
+  transform: scale(1.04);
+  filter: saturate(1.06) contrast(1.04);
+  transition: transform 1.2s ease;
+}
+.image-face.is-active img{ transform: scale(1.12) }
+.image-sheen{
+  position:absolute; inset:0; pointer-events:none; border-radius: var(--radius);
+  background:
+    linear-gradient(120deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 65%),
+    radial-gradient(80% 60% at 50% 100%, rgba(0,0,0,0), rgba(0,0,0,.25));
+  mix-blend-mode: screen;
+  transform: translateX(-60%) skewX(-18deg);
+  animation: sheen 6s ease-in-out infinite;
+}
+@keyframes sheen{
+  0%,45%{ transform: translateX(-60%) skewX(-18deg) }
+  60%{ transform: translateX(120%) skewX(-18deg) }
+  100%{ transform: translateX(120%) skewX(-18deg) }
+}
+
+/* ===================== */
+/* RESPONSIVE            */
+/* ===================== */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr }
+  .grid-item{ height: clamp(230px, 46vw, 360px) }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce){
+  .bg,.bokeh,.image-sheen,.image-face img,.progress .bar{ animation:none }
+  .card-face{ transition:none }
+}

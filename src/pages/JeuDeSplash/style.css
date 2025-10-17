@@ -1,0 +1,905 @@
+/* Variables de couleurs vibrantes */
+:root {
+    --primary-blue: #36C5F0;
+    --primary-pink: #EC4899;
+    --primary-purple: #8B5CF6;
+    --primary-yellow: #FBBF24;
+    --primary-green: #10B981;
+    --gradient-1: linear-gradient(135deg, #36C5F0, #EC4899);
+    --gradient-2: linear-gradient(135deg, #8B5CF6, #FBBF24);
+    --gradient-3: linear-gradient(135deg, #10B981, #36C5F0);
+}
+
+.jeu-splash-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    padding-top: 80px;
+}
+
+
+/* Section Héro Magique */
+.splash-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.hero-title {
+    font-size: 4rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.title-accent {
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: #4B5563;
+    margin-bottom: 40px;
+}
+
+.text-pop {
+    background: var(--gradient-3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 1.5s infinite;
+}
+
+/* Badge de prix animé */
+.price-badge {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.bubble-price {
+    padding: 20px 25px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.bubble-price.weekday {
+    background: var(--gradient-1);
+    animation-delay: 0s;
+}
+
+.bubble-price.weekend {
+    background: var(--gradient-2);
+    animation-delay: 1.5s;
+}
+
+.price-label {
+    font-size: 1.2rem;
+    color: #6B7280;
+    font-weight: bold;
+}
+
+/* Éléments flottants */
+.floating-elements {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.floating {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.bubble-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.bubble-2 {
+    top: 60%;
+    left: 80%;
+    animation-delay: 2s;
+}
+
+.bubble-3 {
+    top: 30%;
+    left: 70%;
+    animation-delay: 4s;
+}
+
+/* Section Hero Media */
+.hero-media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 400px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+    transition: all 0.5s ease;
+}
+
+.hero-media:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05);
+    box-shadow: 0 35px 70px rgba(59, 130, 246, 0.3);
+}
+
+.splash-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(236, 72, 153, 0.1));
+    pointer-events: none;
+}
+
+/* Cartes magiques avec effets hover */
+.magic-card {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.magic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #36C5F0, #EC4899, #8B5CF6);
+    z-index: -1;
+    margin: -3px;
+    border-radius: 23px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.magic-card:hover::before {
+    opacity: 1;
+}
+
+.magic-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(59, 130, 246, 0.3);
+}
+
+.card-sparkle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite;
+}
+
+.card-emoji {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 2rem;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.magic-card:hover .card-emoji {
+    transform: scale(1.5) rotate(360deg);
+    opacity: 1;
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 50px;
+    animation: wiggle 3s infinite;
+}
+
+/* Grid des détails */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Cartes de prix spéciales */
+.pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.price-card {
+    text-align: center;
+    position: relative;
+}
+
+.price-card.highlighted {
+    border: 3px solid var(--primary-yellow);
+}
+
+.card-ribbon {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--gradient-1);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transform: rotate(5deg);
+    animation: wiggle 2s infinite;
+}
+
+.price-bubble {
+    font-size: 3rem;
+    font-weight: bold;
+    background: var(--gradient-3);
+    color: white;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    animation: bounce 2s infinite;
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+}
+
+.price-bubble.weekend {
+    background: var(--gradient-2);
+    box-shadow: 0 15px 35px rgba(139, 92, 246, 0.4);
+}
+
+/* Section Calendrier Magique */
+.calendar-section {
+    margin: 80px 0;
+}
+
+.calendar-subtitle {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #6B7280;
+    margin-bottom: 40px;
+    animation: pulse 2s infinite;
+}
+
+.calendar-container {
+    padding: 30px;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.calendar-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.calendar-emoji {
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+.availability-legend {
+    display: flex;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #6B7280;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.available-dot {
+    background: var(--primary-green);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.unavailable-dot {
+    background: #EF4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+/* Grille du calendrier */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.calendar-day {
+    padding: 20px 15px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 3px solid transparent;
+}
+
+.calendar-day.available {
+    background: linear-gradient(135deg, #ffffff, #f0fdf4);
+    border-color: #10B981;
+}
+
+.calendar-day.available:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.calendar-day.unavailable {
+    background: linear-gradient(135deg, #ffffff, #fef2f2);
+    border-color: #EF4444;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.calendar-day.today {
+    border-color: var(--primary-blue);
+    animation: pulse 2s infinite;
+}
+
+.calendar-day.selected {
+    border-color: var(--primary-yellow);
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.day-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.day-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #6B7280;
+    text-transform: uppercase;
+}
+
+.today-badge {
+    background: var(--primary-blue);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.day-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1F2937;
+    margin-bottom: 10px;
+}
+
+.calendar-day.available .day-number {
+    background: var(--gradient-3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.calendar-day.unavailable .day-number {
+    color: #9CA3AF;
+}
+
+.day-status {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-available {
+    color: var(--primary-green);
+    animation: pulse 2s infinite;
+}
+
+.status-unavailable {
+    color: #EF4444;
+}
+
+.selected-indicator {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 1.2rem;
+    animation: spin 1s linear infinite;
+}
+
+/* Widget de réservation amélioré */
+.booking-widget-enhanced {
+    padding: 30px;
+    background: linear-gradient(135deg, #fdf4ff, #faf5ff);
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.booking-header h3 {
+    margin: 0;
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.selected-date-display {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.date-bubble {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--gradient-1);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    animation: bounce 2s infinite;
+}
+
+.date-emoji {
+    font-size: 1.5rem;
+}
+
+.price-bubble-small {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.no-date {
+    background: #F3F4F6;
+    color: #6B7280;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Résultat de disponibilité amélioré */
+.availability-result-enhanced {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    padding: 25px;
+    border-radius: 20px;
+    border: 3px solid #10B981;
+    animation: slideUp 0.5s ease-out;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.result-emoji {
+    font-size: 3rem;
+    animation: bounce 2s infinite;
+}
+
+.result-text {
+    flex: 1;
+}
+
+.result-text strong {
+    font-size: 1.3rem;
+    color: #065F46;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.result-text p {
+    margin: 0;
+    color: #047857;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.detail-emoji {
+    font-size: 1.2rem;
+}
+
+/* Instructions grid */
+.instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.instruction-card {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.instruction-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+    animation: bounce 2s infinite;
+}
+
+.mission-badge {
+    background: var(--gradient-3);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+/* CTA Final */
+.final-cta {
+    background: var(--gradient-1);
+    color: white;
+    padding: 80px 40px;
+    border-radius: 30px;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.cta-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.decoration-item {
+    position: absolute;
+    font-size: 3rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.decoration-item:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.decoration-item:nth-child(2) {
+    top: 70%;
+    left: 80%;
+    animation-delay: 1.5s;
+}
+
+.decoration-item:nth-child(3) {
+    top: 40%;
+    left: 85%;
+    animation-delay: 3s;
+}
+
+/* Boutons magiques */
+.magic-button {
+    background: var(--gradient-1);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.magic-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.magic-button:hover::before {
+    left: 100%;
+}
+
+.magic-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.5);
+}
+
+.epic-button {
+    background: var(--gradient-2);
+    font-size: 1.3rem;
+    padding: 20px 40px;
+    animation: pulse 2s infinite;
+}
+
+.availability-btn {
+    background: var(--gradient-3);
+    font-size: 1.1rem;
+    padding: 15px 30px;
+}
+
+.reserve-btn {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 1.2rem;
+    padding: 18px;
+}
+
+/* Animations */
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    7%,
+    14%,
+    21%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    3.5% {
+        transform: rotate(-2deg);
+    }
+
+    10.5% {
+        transform: rotate(2deg);
+    }
+
+    17.5% {
+        transform: rotate(-1deg);
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .splash-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .details-grid,
+    .pricing-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .price-badge {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .calendar-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .booking-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .selected-date-display {
+        justify-content: center;
+    }
+
+    .date-bubble {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .result-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-media {
+        height: 300px;
+    }
+}
+
+/* Effets de profondeur */
+.calendar-day.available {
+    box-shadow:
+        0 4px 15px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.calendar-day.available:hover {
+    box-shadow:
+        0 15px 30px rgba(16, 185, 129, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}

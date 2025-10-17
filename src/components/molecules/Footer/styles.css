@@ -1,0 +1,320 @@
+.footer {
+  background: #eeeeee;
+  color: #1E1E1E;
+  padding-top: 15px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  opacity: .9;
+}
+
+.footer-link {
+  color: #FF5A3C;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-direction: row;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.footer-logo {
+  width: 140px;
+  height: auto;
+  border-radius: 15px;
+  margin: 50px;
+}
+
+.contact-title {
+  color: #1671e4;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 20px;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  margin: 20px;
+}
+
+.contact-link {
+  color: #1E1E1E;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #1671e4;
+}
+
+.contact-icon {
+  width: 30px;
+  height: auto;
+  margin-right: 10px;
+}
+
+.horaires-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.horaires-title {
+  color: #1671e4;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.horaires-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #1E1E1E;
+  font-size: 1rem;
+}
+
+.pages-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding-right: 55px;
+}
+
+.pages-title {
+  color: #1671e4;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.pages-link {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #1E1E1E;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.pages-link:hover {
+  color: #1671e4;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (1024px - 769px) */
+@media (max-width: 1024px) {
+  .footer-info-container {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 0 30px;
+  }
+
+  .footer-logo {
+    margin: 30px;
+    width: 120px;
+  }
+
+  .contact-title,
+  .horaires-title,
+  .pages-title {
+    font-size: 1.3rem;
+  }
+
+  .contact-link,
+  .horaires-line,
+  .pages-link {
+    font-size: 1rem;
+  }
+
+  .pages-wrapper {
+    padding-right: 0;
+  }
+}
+
+/* Mobile Large (768px - 481px) */
+@media (max-width: 768px) {
+  .footer-info-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-logo {
+    margin: 20px 0;
+    width: 100px;
+  }
+
+  .contact-wrapper,
+  .horaires-wrapper,
+  .pages-wrapper {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .contact-title,
+  .horaires-title,
+  .pages-title {
+    margin: 0 0 20px 0;
+    font-size: 1.4rem;
+  }
+
+  .contact-line {
+    margin: 15px 0;
+    justify-content: center;
+  }
+
+  .horaires-line {
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .pages-link {
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .pages-wrapper {
+    padding-right: 0;
+  }
+
+  .footer-inner {
+    padding: 20px 15px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile Small (480px et moins) */
+@media (max-width: 480px) {
+  .footer {
+    padding-top: 10px;
+  }
+
+  .footer-info-container {
+    gap: 30px;
+    padding: 0 15px;
+  }
+
+  .footer-logo {
+    width: 90px;
+    margin: 15px 0;
+  }
+
+  .contact-title,
+  .horaires-title,
+  .pages-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  .contact-link,
+  .horaires-line,
+  .pages-link {
+    font-size: 0.9rem;
+  }
+
+  .contact-icon {
+    width: 25px;
+    margin-right: 8px;
+  }
+
+  .contact-line {
+    margin: 12px 0;
+  }
+
+  .horaires-line {
+    margin-bottom: 6px;
+  }
+
+  .pages-link {
+    margin-bottom: 6px;
+  }
+
+  .footer-inner {
+    padding: 15px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+/* Très petits écrans (360px et moins) */
+@media (max-width: 360px) {
+  .footer-info-container {
+    padding: 0 10px;
+    gap: 25px;
+  }
+
+  .footer-logo {
+    width: 80px;
+  }
+
+  .contact-title,
+  .horaires-title,
+  .pages-title {
+    font-size: 1.1rem;
+  }
+
+  .contact-link,
+  .horaires-line,
+  .pages-link {
+    font-size: 0.85rem;
+  }
+
+  .contact-icon {
+    width: 22px;
+    margin-right: 6px;
+  }
+
+  .footer-inner {
+    font-size: 11px;
+    padding: 12px 8px;
+  }
+}
+
+/* Améliorations d'accessibilité et d'interaction */
+@media (hover: hover) {
+
+  .contact-link:hover,
+  .pages-link:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Support des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-link,
+  .pages-link {
+    transition: none;
+  }
+}
+
+/* Amélioration pour l'impression */
+@media print {
+  .footer {
+    background: white !important;
+    border-top: 2px solid #ccc;
+  }
+
+  .footer-link {
+    color: #000 !important;
+  }
+}

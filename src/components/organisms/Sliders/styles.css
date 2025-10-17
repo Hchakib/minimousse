@@ -1,0 +1,132 @@
+.sliders {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 10px;
+  background: linear-gradient(180deg, #fefefe, #e9f7ff);
+
+  max-width: 100%;
+}
+
+.sliders__container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.sliders__image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.plouf-party__image,
+.mega-slide__image {
+  width: 465px;
+  max-width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.plouf-party__image:hover,
+.mega-slide__image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.animated-card {
+  animation: float 4s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animated-card:hover {
+  animation-play-state: paused;
+}
+
+.sliders__reservation-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .sliders__container {
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .sliders__image-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .plouf-party__image,
+  .mega-slide__image {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sliders {
+    padding: 40px 10px;
+  }
+
+  .sliders__image-container {
+    gap: 20px;
+  }
+
+  .plouf-party__image,
+  .mega-slide__image {
+    max-width: 320px;
+  }
+
+  .sliders__reservation-wrapper {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sliders__image-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .plouf-party__image,
+  .mega-slide__image {
+    max-width: 280px;
+    border-radius: 12px;
+  }
+
+  .sliders__reservation-wrapper {
+    width: 100%;
+  }
+}

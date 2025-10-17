@@ -1,0 +1,437 @@
+/* Variables de couleurs pour réservation */
+:root {
+    --reserver-green: #10B981;
+    --reserver-blue: #3B82F6;
+    --reserver-purple: #8B5CF6;
+    --reserver-amber: #F59E0B;
+    --gradient-reserver-1: linear-gradient(135deg, #10B981, #059669);
+    --gradient-reserver-2: linear-gradient(135deg, #3B82F6, #2563EB);
+    --gradient-reserver-3: linear-gradient(135deg, #8B5CF6, #7C3AED);
+}
+
+.reserver-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px 20px;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* Section Héro */
+.reserver-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    background: var(--gradient-reserver-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.title-accent {
+    background: var(--gradient-reserver-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.6rem;
+    color: #4B5563;
+    margin-bottom: 50px;
+}
+
+.text-pop {
+    background: var(--gradient-reserver-3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 1.5s infinite;
+}
+
+.quick-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    background: var(--gradient-reserver-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: #6B7280;
+    font-weight: bold;
+}
+
+/* Filtres */
+.filters-section {
+    margin-bottom: 50px;
+}
+
+.filters-container {
+    text-align: center;
+}
+
+.filters-container h3 {
+    margin-bottom: 20px;
+    color: #374151;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 12px 25px;
+    border: 2px solid #E5E7EB;
+    background: white;
+    color: #6B7280;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-reserver-1);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+/* Grille des Jeux */
+.games-grid-section {
+    margin-bottom: 80px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.quick-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+    border-color: var(--reserver-green);
+}
+
+.quick-card.selected {
+    border-color: var(--reserver-blue);
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.game-emoji {
+    font-size: 3.5rem;
+}
+
+.game-category {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--reserver-green);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.card-content {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1F2937;
+    margin-bottom: 10px;
+}
+
+.game-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: var(--gradient-reserver-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-quick-book {
+    background: var(--gradient-reserver-1);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn-quick-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-details {
+    background: transparent;
+    color: var(--reserver-blue);
+    border: 2px solid var(--reserver-blue);
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-details:hover {
+    background: var(--reserver-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.badge-text {
+    background: var(--gradient-reserver-1);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Section Réservation Express */
+.express-section {
+    margin-bottom: 80px;
+}
+
+.express-card {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    padding: 50px 40px;
+    border-radius: 25px;
+    text-align: center;
+    border: 3px dashed var(--reserver-amber);
+}
+
+.express-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.express-emoji {
+    font-size: 4rem;
+    animation: bounce 2s infinite;
+}
+
+.express-content h2 {
+    font-size: 2.2rem;
+    background: var(--gradient-reserver-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.express-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.express-btn {
+    padding: 18px 30px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.express-btn.whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+}
+
+.express-btn.phone {
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    color: white;
+}
+
+.express-btn.email {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    color: white;
+}
+
+.express-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Section Assistance */
+.assistance-section {
+    margin-bottom: 60px;
+}
+
+.assistance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.assistance-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.assistance-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--reserver-green);
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
+}
+
+.assistance-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.assistance-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    background: var(--gradient-reserver-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.assistance-card p {
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+/* Animations */
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reserver-container {
+        padding: 80px 15px 15px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .quick-stats {
+        gap: 30px;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .express-buttons {
+        flex-direction: column;
+    }
+
+    .express-btn {
+        min-width: auto;
+    }
+
+    .filter-buttons {
+        gap: 10px;
+    }
+
+    .filter-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}

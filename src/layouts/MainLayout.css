@@ -1,0 +1,18 @@
+.site {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Le fond (plein écran), mais on centre le contenu réel */
+.site-content {
+  flex: 1 0 auto;
+  padding: 24px 0;               /* padding vertical */
+}
+
+/* Conteneur réutilisable */
+.container {
+  max-width: 1400px;             /* largeur lisible */
+  margin: 0 auto;                 /* centre horizontalement */
+  padding: 0 24px;                /* respiration sur les côtés */
+}

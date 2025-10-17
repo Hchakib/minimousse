@@ -1,0 +1,224 @@
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    270deg,
+    #b3e5fc,
+    #b2f2bb,
+    #ffe0b2,
+    #ffc1e3,
+    #b3e5fc
+  );
+  background-size: 800% 800%;
+  animation: gradientFlow 15s ease infinite;
+  z-index: -3;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === FADE EFFECTS === */
+.animated-bg::before,
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.animated-bg::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.animated-bg::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* === FLOATING BUBBLES === */
+.bubbles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+}
+
+.bubble:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.8);
+}
+.bubble:nth-child(3n) {
+  background: rgba(173, 216, 230, 0.6);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  width: 20px;
+  height: 20px;
+  left: calc(100% * var(--i) / 20);
+  animation-duration: calc(8s + (var(--i) * 0.7s));
+}
+
+/* Custom positions and speeds for realism */
+.bubble:nth-child(1) { left: 5%; animation-duration: 9s; width: 10px; height: 10px; }
+.bubble:nth-child(2) { left: 15%; animation-duration: 11s; width: 12px; height: 12px; }
+.bubble:nth-child(3) { left: 25%; animation-duration: 8s; width: 14px; height: 14px; }
+.bubble:nth-child(4) { left: 35%; animation-duration: 13s; width: 20px; height: 20px; }
+.bubble:nth-child(5) { left: 45%; animation-duration: 10s; width: 16px; height: 16px; }
+.bubble:nth-child(6) { left: 55%; animation-duration: 12s; width: 14px; height: 14px; }
+.bubble:nth-child(7) { left: 65%; animation-duration: 9s; width: 10px; height: 10px; }
+.bubble:nth-child(8) { left: 75%; animation-duration: 14s; width: 22px; height: 22px; }
+.bubble:nth-child(9) { left: 85%; animation-duration: 11s; width: 18px; height: 18px; }
+.bubble:nth-child(10) { left: 95%; animation-duration: 15s; width: 24px; height: 24px; }
+
+
+.body {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Make sure content stays above background */
+.body .content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+/* === Full-bleed pour le hero (casse le centrage du container) === */
+.edge-bleed{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* === Contenu edge-to-edge en grille réactive === */
+.content.edge-grid{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: clamp(12px, 2vw, 32px);
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: 1fr;            /* mobile: 1 colonne */
+}
+@media (min-width: 900px){
+  .content.edge-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 1320px){
+  .content.edge-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+
+/* === Enlever le fond blanc des blocs enfants (safe) === */
+/* si tes composants ont des classes .card/.panel etc., on neutralise proprement */
+.wipe-white :where(.card, .panel, .box, .container, section, article){
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Option "glass" douce (si tu veux un léger contour) */
+/* ajoute className="glass" sur un bloc si besoin */
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.12)) !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  backdrop-filter: blur(6px) saturate(1.1);
+  border-radius: 16px;
+}
+
+/* === Body sans blanc === */
+html, body { background: transparent; }
+
+/* Le container .body ne doit pas repeindre en blanc */
+.body { background: transparent; }
+
+/* Les voiles blancs du fond animé (top/bottom) donnaient la bande blanche.
+   On les adoucit ou supprime. Choisis UNE des deux options: */
+
+/* Option A: très doux */
+.animated-bg::before,
+.animated-bg::after{
+  background: linear-gradient(to bottom, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%) !important;
+}
+
+/* Option B: aucun voile (décommente si tu veux zéro blanc) */
+/*
+.animated-bg::before, .animated-bg::after { display:none !important; }
+*/
+
+/* Les sections internes héritent de la largeur edge-to-edge sans débord scrolly */
+.content.edge-grid > *{
+  min-width: 0;   /* évite les débords d’éléments flex/grille */
+}
+/* --- HERO bord à bord, quoi qu'il arrive --- */
+
+/* le conteneur de la section hero */
+.head{
+  position: relative;
+  /* fait “sortir” le hero du conteneur centré */
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 0 !important;
+  overflow: visible;            /* ne pas couper l'overflow horizontal */
+}
+
+/* si ton layout global a un wrapper qui met un max-width,
+   on l'ignore uniquement pour le head */
+.head *[class*="container"],
+.head *[class*="wrapper"]{
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* sécurité : pas de scroll horizontal même en plein écran */
+html, body { overflow-x: hidden; }
+
+/* le carrousel occupe toute la hauteur visible sous le navbar */
+.hero-bleed{
+  width: 100vw;
+  margin: 0;
+  margin-top: var(--hero-offset, 0px);   /* offsetTop passé au composant */
+}
+
+/* à l’intérieur du hero */
+.carousel-main{
+  position: relative;
+  inline-size: 100vw;                    /* évite d'hériter d'une largeur centrée */
+  block-size: calc(100vh - var(--hero-offset, 0px));
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* si un parent ailleurs a mis un background blanc, on neutralise cette zone */
+.head{ background: transparent !important; }
